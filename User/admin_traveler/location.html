@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List of Locations - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin_traveler_css/location.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header Section -->
+    <header class="header">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h1 class="page-title">List of Locations</h1>
+      </div>
+      <div class="header-controls">
+        <div class="filter-section">
+          <span class="filter-label">Filter:</span>
+          <div class="dropdown">
+            <select id="filterSelect" class="filter-dropdown">
+              <option value="recent">Most Recent</option>
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rating</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="showing-info">
+          <span class="showing-label">Showing</span>
+          <span class="showing-value">Most Recent Places</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Locations Grid -->
+    <main class="locations-grid">
+      <!-- Location Card 1 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Quezon Memorial Circle">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Quezon Memorial Circle</h3>
+          <p class="location-address">Elliptical Road, Diliman, Quezon City</p>
+          <p class="location-category">Category: <span>Landmark</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 2 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Ninoy Aquino Parks and Wildlife Center">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Ninoy Aquino Parks and Wildlife Center</h3>
+          <p class="location-address">Elliptical Road, Diliman, Quezon City</p>
+          <p class="location-category">Category: <span>Wildlife</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 3 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="La Mesa Eco Park">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">La Mesa Eco Park</h3>
+          <p class="location-address">Brgy. Fairview, Quezon City</p>
+          <p class="location-category">Category: <span>Nature Park</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 4 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Art In Island">
+          <button class="favorite-btn">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Art In Island</h3>
+          <p class="location-address">Cubao, Quezon City</p>
+          <p class="location-category">Category: <span>3D Art Museum</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 5 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Quezon Memorial Circle">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Quezon Memorial Circle</h3>
+          <p class="location-address">Elliptical Road, Diliman, Quezon City</p>
+          <p class="location-category">Category: <span>Landmark</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 6 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Ninoy Aquino Parks and Wildlife Center">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Ninoy Aquino Parks and Wildlife Center</h3>
+          <p class="location-address">Elliptical Road, Diliman, Quezon City</p>
+          <p class="location-category">Category: <span>Wildlife</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 7 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="La Mesa Eco Park">
+          <button class="favorite-btn favorited">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">La Mesa Eco Park</h3>
+          <p class="location-address">Brgy. Fairview, Quezon City</p>
+          <p class="location-category">Category: <span>Nature Park</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+
+      <!-- Location Card 8 -->
+      <div class="location-card">
+        <div class="card-image">
+          <img src="../../Pictures/LoginLogo.jpg" alt="Art In Island">
+          <button class="favorite-btn">
+            <img src="../../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+          </button>
+        </div>
+        <div class="card-content">
+          <h3 class="location-name">Art In Island</h3>
+          <p class="location-address">Cubao, Quezon City</p>
+          <p class="location-category">Category: <span>3D Art Museum</span></p>
+          <button class="see-more-btn">See more</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="locationModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="11" fill="white" stroke="#6b7280" stroke-width="2"/>
+          <path d="M8 8l8 8M16 8l-8 8" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="modal-category">
+        <span id="modalCategory">Landmark</span>
+      </div>
+      
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="Location image">
+      </div>
+      
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle">Quezon Memorial Circle</h2>
+        
+        <div class="modal-info">
+          <div class="info-row">
+            <span class="info-label">Address:</span>
+            <span class="info-value" id="modalAddress">Elliptical Road, Diliman, Quezon City</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="info-label">Category:</span>
+            <span class="info-value" id="modalCategoryText">Landmark</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="info-label">Description:</span>
+            <span class="info-value" id="modalDescription">A Quezon City park with the 66-meter Quezon Memorial Shrine and museum.</span>
+          </div>
+        </div>
+        
+        <div class="modal-buttons">
+          <button class="modal-book">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="white" stroke-width="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Book
+          </button>
+          <a href="../description.html" class="modal-see-more">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 16V12M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            See More
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle favorite functionality
+    document.querySelectorAll('.favorite-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.toggle('favorited');
+      });
+    });
+
+    // Modal functionality
+    const locationData = [
+      {
+        category: 'Landmark',
+        name: 'Quezon Memorial Circle',
+        address: 'Elliptical Road, Diliman, Quezon City',
+        categoryText: 'Landmark',
+        description: 'A Quezon City park with the 66-meter Quezon Memorial Shrine and museum.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: 'Wildlife',
+        name: 'Ninoy Aquino Parks and Wildlife Center',
+        address: 'Elliptical Road, Diliman, Quezon City',
+        categoryText: 'Wildlife',
+        description: 'A wildlife rescue center and nature park with lagoon, picnic areas, and diverse flora and fauna.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: 'Nature Park',
+        name: 'La Mesa Eco Park',
+        address: 'Brgy. Fairview, Quezon City',
+        categoryText: 'Nature Park',
+        description: 'A 33-hectare eco park perfect for outdoor activities, picnics, and nature walks.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: '3D Art Museum',
+        name: 'Art In Island',
+        address: 'Cubao, Quezon City',
+        categoryText: '3D Art Museum',
+        description: 'An interactive 3D art museum where visitors can become part of the artwork.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: 'Landmark',
+        name: 'Quezon Memorial Circle',
+        address: 'Elliptical Road, Diliman, Quezon City',
+        categoryText: 'Landmark',
+        description: 'A Quezon City park with the 66-meter Quezon Memorial Shrine and museum.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: 'Wildlife',
+        name: 'Ninoy Aquino Parks and Wildlife Center',
+        address: 'Elliptical Road, Diliman, Quezon City',
+        categoryText: 'Wildlife',
+        description: 'A wildlife rescue center and nature park with lagoon, picnic areas, and diverse flora and fauna.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: 'Nature Park',
+        name: 'La Mesa Eco Park',
+        address: 'Brgy. Fairview, Quezon City',
+        categoryText: 'Nature Park',
+        description: 'A 33-hectare eco park perfect for outdoor activities, picnics, and nature walks.',
+        image: '../../Pictures/LoginLogo.jpg'
+      },
+      {
+        category: '3D Art Museum',
+        name: 'Art In Island',
+        address: 'Cubao, Quezon City',
+        categoryText: '3D Art Museum',
+        description: 'An interactive 3D art museum where visitors can become part of the artwork.',
+        image: '../../Pictures/LoginLogo.jpg'
+      }
+    ];
+
+    function openModal(index) {
+      const location = locationData[index];
+      document.getElementById('modalCategory').textContent = location.category;
+      document.getElementById('modalTitle').textContent = location.name;
+      document.getElementById('modalAddress').textContent = location.address;
+      document.getElementById('modalCategoryText').textContent = location.categoryText;
+      document.getElementById('modalDescription').textContent = location.description;
+      document.getElementById('modalImage').src = location.image;
+      document.getElementById('locationModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('locationModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('locationModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Add click event to all See More buttons
+    document.querySelectorAll('.see-more-btn').forEach((btn, index) => {
+      btn.addEventListener('click', () => openModal(index));
+    });
+
+    // Filter dropdown functionality
+    const filterSelect = document.getElementById('filterSelect');
+    const showingValue = document.querySelector('.showing-value');
+    
+    filterSelect.addEventListener('change', function() {
+      const selectedText = this.options[this.selectedIndex].text;
+      showingValue.textContent = selectedText + ' Places';
+    });
+  </script>
+</body>
+</html>

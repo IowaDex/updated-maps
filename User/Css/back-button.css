@@ -1,0 +1,60 @@
+/* Universal Back Button Styles */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #4B5E3A;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background: rgba(75, 94, 58, 0.1);
+  transform: translateX(-2px);
+}
+
+.back-btn:active {
+  transform: translateX(-4px);
+}
+
+.back-btn svg {
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+/* For sidebar headers */
+.sidebar-header .back-btn,
+.header-left .back-btn {
+  color: #4B5E3A;
+}
+
+/* For admin sidebars with dark background */
+.sidebar .back-btn {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.sidebar .back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* For headers with light background */
+.header .back-btn,
+.top-header .back-btn {
+  color: #4B5E3A;
+}
+
+.header .back-btn:hover,
+.top-header .back-btn:hover {
+  background: rgba(75, 94, 58, 0.1);
+}

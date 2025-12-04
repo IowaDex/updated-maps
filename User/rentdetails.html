@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Booking - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/rentdetails.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="sidebar-header">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <img src="../Pictures/logo1.png" alt="Journeolink" class="sidebar-logo">
+        <span class="sidebar-brand">JOURNEOLINK</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html"> 
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="homepage.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <a href="rentcar.html" class="nav-item active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="8" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Cars</span>
+          </a>
+
+          <a href="messages.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Messages</span>
+          </a>
+
+          <a href="history.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>History</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="nav-section-title">GENERAL</div>
+          <a href="UserProfile.html" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v6m0 6v6m8.66-7.5l-5.2 3M8.54 14l-5.2 3m13.66 0l-5.2-3M8.54 10l-5.2-3"/>
+            </svg>
+            <span>Settings</span>
+          </a>
+          <a href="Login.html" class="nav-item footer-item logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="content-section">
+          <div class="booking-container">
+            <h1 class="page-title">Car Booking</h1>
+
+            <!-- Personal Information -->
+            <div class="form-section">
+              <h2 class="section-title">Personal Information</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="form-input" placeholder="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-input" placeholder="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Date of Birth</label>
+                  <input type="date" class="form-input" placeholder="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Age</label>
+                  <input type="number" class="form-input" placeholder="">
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-input" placeholder="">
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Contact Number</label>
+                  <input type="tel" class="form-input" placeholder="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" placeholder="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select class="form-input form-select">
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="lgbtqia">LGBTQIA++</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Valid ID Upload -->
+            <div class="form-section">
+              <h2 class="section-title">Valid ID upload</h2>
+              <div class="form-group">
+                <label class="form-label">Valid ID</label>
+                <select class="form-input form-select">
+                  <option>Select ID type</option>
+                  <option>Driver's License</option>
+                  <option>Passport</option>
+                  <option>National ID</option>
+                  <option>Government ID</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Upload ID</label>
+                <div class="file-upload">
+                  <input type="file" id="fileUpload" class="file-input" accept="image/*">
+                  <label for="fileUpload" class="file-upload-label">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Upload ID</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">License Number</label>
+                  <input type="text" class="form-input" placeholder="" maxlength="20" pattern="[A-Za-z0-9]*" title="Only alphanumeric characters allowed">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">License Expiry Date</label>
+                  <input type="date" class="form-input" placeholder="">
+                </div>
+              </div>
+            </div>
+
+            <!-- Rental Information -->
+            <div class="form-section">
+              <h2 class="section-title">Rental Information</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Pickup Date</label>
+                  <input type="date" class="form-input" placeholder="Select a date">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Return Date</label>
+                  <input type="date" class="form-input" placeholder="Select a date">
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Pickup Location</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="pickupLocation" value="location1" checked>
+                    <span class="radio-custom"></span>
+                    <span>Location 1</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Return Location</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="returnLocation" value="location1" checked>
+                    <span class="radio-custom"></span>
+                    <span>Location 1</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+              <button type="button" class="btn-cancel">Cancel</button>
+              <button type="button" class="btn-submit" onclick="openConfirmationModal()">Submit Rental Request</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmationModal" class="modal">
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <h2>Confirm Your Booking Details</h2>
+        <button class="close-btn" onclick="closeConfirmationModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Personal Information -->
+        <div class="confirmation-section">
+          <h3 class="confirmation-title">Personal Information</h3>
+          <div class="confirmation-grid-3">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Last Name</span>
+              <span class="confirmation-value" id="confirm-lastName">Doe</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">First Name</span>
+              <span class="confirmation-value" id="confirm-firstName">John</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Last Name</span>
+              <span class="confirmation-value" id="confirm-lastNameFull">Williams</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Age</span>
+              <span class="confirmation-value" id="confirm-age">29</span>
+            </div>
+          </div>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Birthdate</span>
+              <span class="confirmation-value" id="confirm-birthdate">25 Sept 1996</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Gender</span>
+              <span class="confirmation-value" id="confirm-gender">Male</span>
+            </div>
+          </div>
+          <div class="confirmation-item full-width">
+            <span class="confirmation-label">Address</span>
+            <span class="confirmation-value" id="confirm-address">4975 Transit Rd, Lancaster NY 14086</span>
+          </div>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Contact Number</span>
+              <span class="confirmation-value" id="confirm-contact">0912 345 6789</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Email</span>
+              <span class="confirmation-value" id="confirm-email">johndoe@email.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Valid ID Upload -->
+        <div class="confirmation-section">
+          <h3 class="confirmation-title">Valid ID Upload</h3>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">License Number</span>
+              <span class="confirmation-value" id="confirm-license">09/25/1996</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">License Expiry Date</span>
+              <span class="confirmation-value" id="confirm-expiry">Male</span>
+            </div>
+          </div>
+          <div class="confirmation-item full-width">
+            <span class="confirmation-label">License Photo</span>
+            <div class="confirmation-value-with-icon">
+              <span id="confirm-photo">license-john-doe-so7um.png</span>
+              <button class="eye-icon-btn" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rental Information -->
+        <div class="confirmation-section">
+          <h3 class="confirmation-title">Rental Information</h3>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Pickup Date</span>
+              <span class="confirmation-value" id="confirm-pickupDate">01-15-2024</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Return Date</span>
+              <span class="confirmation-value" id="confirm-returnDate">01-15-2024</span>
+            </div>
+          </div>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Pickup Location</span>
+              <span class="confirmation-value" id="confirm-pickupLocation">Location 1</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Return Location</span>
+              <span class="confirmation-value" id="confirm-returnLocation">Location 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rented Car Information -->
+        <div class="confirmation-section">
+          <h3 class="confirmation-title">Rented Car Information</h3>
+          <div class="confirmation-grid">
+            <div class="confirmation-item">
+              <span class="confirmation-label">Vehicle</span>
+              <span class="confirmation-value" id="confirm-vehicle">Toyota Camry 2023 (Sedan, Metallic Silver)</span>
+            </div>
+            <div class="confirmation-item">
+              <span class="confirmation-label">Plate Number</span>
+              <span class="confirmation-value" id="confirm-plate">ABC-1234</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeConfirmationModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmBooking()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <div class="success-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#3F4F31" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h2 class="success-title">Rental Request Submitted!</h2>
+        <p class="success-message">Your rental request has been successfully submitted. Please wait for the response from the vehicle owner.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-confirm full-width" onclick="closeSuccessModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openConfirmationModal() {
+      // Get form values
+      const firstName = document.querySelector('input[type="text"]').value || 'Doe';
+      const lastName = document.querySelectorAll('input[type="text"]')[1].value || 'John';
+      const birthdate = document.querySelector('input[type="date"]').value || '25 Sept 1996';
+      const age = document.querySelector('input[type="number"]').value || '29';
+      const address = document.querySelectorAll('input[type="text"]')[2].value || '4975 Transit Rd, Lancaster NY 14086';
+      const contact = document.querySelector('input[type="tel"]').value || '0912 345 6789';
+      const email = document.querySelector('input[type="email"]').value || 'johndoe@email.com';
+      const gender = document.querySelector('select.form-select').value || 'Male';
+      
+      // Update modal with values
+      document.getElementById('confirm-firstName').textContent = firstName;
+      document.getElementById('confirm-lastName').textContent = lastName;
+      document.getElementById('confirm-birthdate').textContent = birthdate;
+      document.getElementById('confirm-age').textContent = age;
+      document.getElementById('confirm-address').textContent = address;
+      document.getElementById('confirm-contact').textContent = contact;
+      document.getElementById('confirm-email').textContent = email;
+      document.getElementById('confirm-gender').textContent = gender;
+      
+      document.getElementById('confirmationModal').style.display = 'flex';
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmationModal').style.display = 'none';
+    }
+
+    function confirmBooking() {
+      closeConfirmationModal();
+      document.getElementById('successModal').style.display = 'flex';
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').style.display = 'none';
+      // Optionally redirect to another page
+      // window.location.href = 'rentcar.html';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const confirmModal = document.getElementById('confirmationModal');
+      const successModal = document.getElementById('successModal');
+      if (event.target === confirmModal) {
+        closeConfirmationModal();
+      }
+      if (event.target === successModal) {
+        closeSuccessModal();
+      }
+    }
+  </script>
+</body>
+</html>

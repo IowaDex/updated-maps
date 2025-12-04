@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Ride - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <link rel="stylesheet" href="Css/withdriver.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <a href="homepage.html" class="brand" style="text-decoration: none;">
+          <img src="../Pictures/logo1.png" alt="Journeolink" class="brand-logo">
+          <span class="brand-name">JOURNEOLINK</span>
+        </a>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html">
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+      <!-- Left Panel - Booking Form -->
+      <div class="booking-panel">
+        <div class="trip-header">
+          <h2 class="trip-title">Trip summary</h2>
+          <h1 class="booking-title">+ Book Your Ride</h1>
+          <div class="trip-info">
+            <div class="info-item">
+              <span class="info-label">Estimated Time</span>
+              <span class="info-value">15 min</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Estimated Distance</span>
+              <span class="info-value">5km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Selection -->
+        <div class="section">
+          <h3 class="section-title">Vehicle Selection</h3>
+          
+          <div class="vehicle-options">
+            <div class="vehicle-card" data-price="₱ 200.00">
+              <div class="vehicle-info">
+                <svg class="vehicle-icon" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 11h14M5 11l-1.5 5M5 11l1.5-4h11L19 11m0 0l1.5 5M19 11v5m-14 0v5m0-5h14m0 0v5M7 21h2m6 0h2M9 16v-2m6 0v2" class="vehicle-path" stroke="#4B5E3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="vehicle-details">
+                  <span class="vehicle-name">SUV (6 Seater)</span>
+                </div>
+              </div>
+              <span class="vehicle-price">₱ 200.00</span>
+            </div>
+
+            <div class="vehicle-card selected" data-price="₱ 150.00">
+              <div class="vehicle-info">
+                <svg class="vehicle-icon" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 11h14M5 11l-1.5 5M5 11l1.5-4h11L19 11m0 0l1.5 5M19 11v5m-14 0v5m0-5h14m0 0v5M7 21h2m6 0h2M9 16v-2m6 0v2" class="vehicle-path" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="vehicle-details">
+                  <span class="vehicle-name">Sedan (4 Seater)</span>
+                </div>
+              </div>
+              <div class="vehicle-price-selected">
+                <span class="vehicle-price">₱ 150.00</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="section">
+          <h3 class="section-title">Payment Method</h3>
+          
+          <div class="payment-options">
+            <button class="payment-btn active">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="#4B5E3A"/>
+              </svg>
+              <span>Cash</span>
+            </button>
+            <button class="payment-btn see-more">
+              <span>See more</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="6" cy="12" r="1.5" fill="#1f2937"/>
+                <circle cx="12" cy="12" r="1.5" fill="#1f2937"/>
+                <circle cx="18" cy="12" r="1.5" fill="#1f2937"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Total Fare -->
+        <div class="total-section">
+          <span class="total-label">Total Fare:</span>
+          <span class="total-amount">₱ 150.00</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn-confirm">Confirm Booking</button>
+          <button class="btn-cancel" onclick="window.location.href='description.html'">
+  Cancel and Return to Map
+</button>
+        </div>
+      </div>
+
+      <!-- Right Panel - Map -->
+      <div class="map-panel">
+        <div id="map" class="map-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+  <script>
+    // Initialize map
+    const map = L.map('map', {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      touchZoom: false,
+      dragging: false,
+      boxZoom: false,
+      keyboard: false
+    }).setView([14.5995, 120.9842], 14);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Route will be created by Leaflet Routing Machine to follow actual roads
+
+    // Define start and end points
+    const startLatLng = L.latLng(14.5850, 120.9770); // Home - Republic Ave
+    const endLatLng = L.latLng(14.6120, 120.9850);   // Destination - Sitio Seville
+
+    // Create routing control with Waze-like styling
+    const routingControl = L.Routing.control({
+      waypoints: [startLatLng, endLatLng],
+      routeWhileDragging: false,
+      addWaypoints: false,
+      draggableWaypoints: false,
+      fitSelectedRoutes: true,
+      show: false, // Hide the routing instructions panel
+      createMarker: function(i, waypoint, n) {
+        // Create custom markers
+        if (i === 0) {
+          // Start marker (Home)
+          const homeIcon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div class="marker-home"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>',
+            iconSize: [40, 40],
+            iconAnchor: [20, 40]
+          });
+          return L.marker(waypoint.latLng, {
+            icon: homeIcon,
+            draggable: false
+          }).bindPopup('<b>Home</b><br>Republic Ave');
+        } else {
+          // End marker (Destination)
+          const destIcon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div class="marker-destination"></div>',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+          });
+          return L.marker(waypoint.latLng, {
+            icon: destIcon,
+            draggable: false
+          }).bindPopup('<b>Destination</b><br>Sitio Seville');
+        }
+      },
+      lineOptions: {
+        styles: [
+          // Outline
+          { color: '#1a56c0', opacity: 0.5, weight: 8 },
+          // Main route line (Waze-style blue)
+          { color: '#4285F4', opacity: 0.9, weight: 6 }
+        ],
+        extendToWaypoints: true,
+        missingRouteTolerance: 0
+      }
+    }).addTo(map);
+
+    // Hide the routing instructions container
+    const routingContainer = document.querySelector('.leaflet-routing-container');
+    if (routingContainer) {
+      routingContainer.style.display = 'none';
+    }
+
+    // Vehicle selection functionality
+    document.querySelectorAll('.vehicle-card').forEach(card => {
+      card.addEventListener('click', function() {
+        // Remove selected class from all cards
+        document.querySelectorAll('.vehicle-card').forEach(c => {
+          c.classList.remove('selected');
+          // Change SVG stroke back to green
+          const path = c.querySelector('.vehicle-path');
+          if (path) path.setAttribute('stroke', '#4B5E3A');
+        });
+        
+        // Add selected class to clicked card
+        this.classList.add('selected');
+        // Change SVG stroke to white
+        const selectedPath = this.querySelector('.vehicle-path');
+        if (selectedPath) selectedPath.setAttribute('stroke', '#ffffff');
+        
+        // Update total fare based on selection
+        const price = this.getAttribute('data-price');
+        document.querySelector('.total-amount').textContent = price;
+      });
+    });
+
+    // Payment method functionality
+    document.querySelectorAll('.payment-btn').forEach(btn => {
+      if (!btn.classList.contains('see-more')) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

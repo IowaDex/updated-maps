@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent a Car - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/rentcar.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="sidebar-header">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <img src="../Pictures/logo1.png" alt="Journeolink" class="sidebar-logo">
+        <span class="sidebar-brand">JOURNEOLINK</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html">
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="homepage.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <a href="#" class="nav-item active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="8" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Cars</span>
+          </a>
+
+          <a href="messages.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Messages</span>
+          </a>
+
+          <a href="history.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>History</span>
+          </a>
+
+          <div class="nav-section-title">Car Categories</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>SUV</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>VAN</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Sedan</span>
+          </label>
+
+          <div class="nav-section-title">Transmission</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Manual</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Automatic</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Semi-auto</span>
+          </label>
+
+          <div class="nav-section-title">Seat Capacity</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>4 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>6 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>9 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>12 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>16 seater</span>
+          </label>
+
+          <div class="nav-section-title">Fuel Type</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Gasoline</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Diesel</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Hybrid</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Electric</span>
+          </label>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="nav-section-title">GENERAL</div>
+          <a href="UserProfile.html" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a href="Login.html" class="nav-item footer-item logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="content-section">
+          <div class="cars-grid">
+            <!-- Car Card 1 -->
+            <div class="car-card">
+              <button class="favorite-btn favorited">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">Koenigsegg</div>
+              <div class="car-type">Sport</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="Koenigsegg">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>90L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>2 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                  <div class="price-old">₱1,200</div>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 2 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">Nissan GT - R</div>
+              <div class="car-type">Sport</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="Nissan GT-R">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>80L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>2 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                  <div class="price-old">₱1,200</div>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 3 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">Rolls-Royce</div>
+              <div class="car-type">Sport</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="Rolls-Royce">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>70L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>4 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 4 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">All New Rush</div>
+              <div class="car-type">SUV</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="All New Rush">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>70L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>6 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                  <div class="price-old">₱1,200</div>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 5 -->
+            <div class="car-card">
+              <button class="favorite-btn favorited">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">CR - V</div>
+              <div class="car-type">SUV</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="CR-V">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>80L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>6 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 6 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">All New Terios</div>
+              <div class="car-type">SUV</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="All New Terios">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>90L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>6 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 7 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">MG ZX Exclusice</div>
+              <div class="car-type">Hatchback</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="MG ZX Exclusive">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>70L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Electric</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>4 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 8 -->
+            <div class="car-card">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">New MG ZS</div>
+              <div class="car-type">SUV</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="New MG ZS">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>80L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Manual</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>6 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+
+            <!-- Car Card 9 -->
+            <div class="car-card">
+              <button class="favorite-btn favorited">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+              <div class="car-name">MG ZX Excite</div>
+              <div class="car-type">Hatchback</div>
+              <div class="car-image">
+                <img src="../Pictures/logo1.png" alt="MG ZX Excite">
+              </div>
+              <div class="car-specs">
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                  </svg>
+                  <span>90L</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span>Electric</span>
+                </div>
+                <div class="spec-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>4 People</span>
+                </div>
+              </div>
+              <div class="car-footer">
+                <div class="car-price">
+                  <span class="price">₱1,000/</span>
+                  <span class="price-unit">day</span>
+                </div>
+                <button class="rent-btn">Rent Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Heart favorite toggle functionality
+    document.querySelectorAll('.favorite-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.toggle('favorited');
+      });
+    });
+  </script>
+</body>
+</html>

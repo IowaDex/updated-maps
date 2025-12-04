@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Journeolink Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin_traveler_css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <!-- Back Button -->
+        <button onclick="history.back()" class="back-btn" title="Go back" style="width: 100%; margin-bottom: 10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        
+        <!-- Dashboard -->
+        <a href="dashboard.html" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/>
+            <rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/>
+            <rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- Divider -->
+        <div class="nav-divider"></div>
+
+        <!-- Drivers Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="5"/>
+              <path d="M20 21a8 8 0 1 0-16 0"/>
+              <path d="M12 14v-3"/>
+            </svg>
+            <span>Drivers</span>
+          </div>
+          <a href="#" class="nav-item sub-item">
+            <span>Account</span>
+          </a>
+          <a href="#" class="nav-item sub-item">
+            <span>Applications</span>
+          </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="nav-divider"></div>
+
+        <!-- Businesses Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18"/>
+              <path d="M9 21V9"/>
+            </svg>
+            <span>Businesses</span>
+          </div>
+          <a href="#" class="nav-item sub-item">
+            <span>Account</span>
+          </a>
+          <a href="#" class="nav-item sub-item">
+            <span>Application</span>
+          </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="nav-divider"></div>
+
+        <!-- Transactions Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span>Transactions</span>
+          </div>
+          <a href="#" class="nav-item sub-item">
+            <span>Payment</span>
+          </a>
+          <a href="#" class="nav-item sub-item">
+            <span>Invoices</span>
+          </a>
+          <a href="#" class="nav-item sub-item">
+            <span>Refunds</span>
+          </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="nav-divider"></div>
+
+        <!-- Travelers Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Travelers</span>
+          </div>
+          <a href="traveler.html" class="nav-item sub-item">
+            <span>Accounts</span>
+          </a>
+          <a href="booking_history.html" class="nav-item sub-item">
+            <span>Booking History</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>My Profile</span>
+        </a>
+        <a href="#" class="nav-item logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <img src="../../Pictures/logo1.png" alt="Journeolink" class="header-logo">
+          <span class="header-brand">JOURNEOLINK <span class="admin-text">ADMIN</span></span>
+        </div>
+        <div class="header-right">
+          <div class="user-profile">
+            <div class="user-info">
+              <span class="user-name">Jenn Mercado</span>
+              <span class="user-email">jennmercado@email.com</span>
+            </div>
+            <a href="#">
+              <img src="../../Pictures/logo1.png" alt="User" class="user-avatar">
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <h1 class="page-title">Travelers Accounts Overview</h1>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Number of Travelers in Journeolink</div>
+            <div class="stat-value">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#1f2937" stroke-width="2"/>
+                <circle cx="12" cy="7" r="4" stroke="#1f2937" stroke-width="2"/>
+              </svg>
+              <span>340</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Total Number of Active Travelers</div>
+            <div class="stat-value">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#10b981" stroke-width="2"/>
+                <circle cx="9" cy="7" r="4" stroke="#10b981" stroke-width="2"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="#10b981" stroke-width="2"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#10b981" stroke-width="2"/>
+              </svg>
+              <span>300</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Total Number of Disabled Travelers Accounts</div>
+            <div class="stat-value">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#ef4444" stroke-width="2"/>
+                <circle cx="9" cy="7" r="4" stroke="#ef4444" stroke-width="2"/>
+                <line x1="17" y1="8" x2="22" y2="13" stroke="#ef4444" stroke-width="2"/>
+                <line x1="22" y1="8" x2="17" y2="13" stroke="#ef4444" stroke-width="2"/>
+              </svg>
+              <span>40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Travelers Table -->
+        <div class="table-section">
+          <div class="table-header">
+            <h2 class="table-title">Travelers Accounts List</h2>
+            <div class="table-controls">
+              <div class="filter-group">
+                <label>Sort By</label>
+                <select class="filter-select">
+                  <option>Date</option>
+                  <option>Name</option>
+                  <option>Status</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Status</label>
+                <select class="filter-select">
+                  <option>All</option>
+                  <option>Active</option>
+                  <option>Disabled</option>
+                </select>
+              </div>
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="8" stroke="#9ca3af" stroke-width="2"/>
+                  <path d="m21 21-4.35-4.35" stroke="#9ca3af" stroke-width="2"/>
+                </svg>
+                <input type="text" placeholder="Search" class="search-input">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Traveler ID</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Account Status</th>
+                  <th>Joined At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-01</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge active">• Active</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-02</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge active">• Active</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-03</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge disabled">• Disabled</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-04</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge disabled">• Disabled</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-05</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge active">• Active</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-06</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge active">• Active</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <img src="../../Pictures/logo1.png" alt="User" class="table-avatar">
+                      <span>Doe, June Vilo</span>
+                    </div>
+                  </td>
+                  <td>trav-07</td>
+                  <td>junedoe@email.com</td>
+                  <td>09099945237</td>
+                  <td><span class="status-badge active">• Active</span></td>
+                  <td>20 Sept 2025</td>
+                  <td>
+                    <button class="action-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <button class="pagination-btn secondary">Previous</button>
+            <span class="page-indicator">Page 1 of 10</span>
+            <button class="pagination-btn primary">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

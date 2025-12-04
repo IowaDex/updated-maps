@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Quezon City - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/homepage.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="sidebar-header">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <img src="../Pictures/logo1.png" alt="Journeolink" class="sidebar-logo">
+        <span class="sidebar-brand">JOURNEOLINK</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html">
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="homepage.html" class="nav-item active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <div class="service-divider"></div>
+
+          <a href="#" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 9h18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Favorites</span>
+          </a>
+
+          <div class="service-section-title">SERVICE OFFERS</div>
+          
+          <div class="service-divider"></div>
+
+          <a href="cars.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="8" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>My Cars</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Bookings</span>
+          </a>
+
+          <a href="messages.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Messages</span>
+          </a>
+
+          <a href="history.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>History</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="nav-section-title general-section-title">
+            GENERAL
+          </div>
+          
+          <div class="general-divider"></div>
+          
+          <a href="UserProfile.html" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profile</span>
+          </a>
+
+          <a href="Login.html" class="nav-item footer-item logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Log out</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Hero Section with Search -->
+        <section class="hero">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 class="hero-title">Find your favorite spot</h1>
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="text" placeholder="Art & Museum, church, malls..." class="search-input">
+              <button class="search-btn">Search</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="all">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+              <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+              <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+              <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>All</span>
+          </button>
+          <button class="category-tab" data-category="landmark">
+            <img src="../Pictures/landmark-black.png" alt="Landmarks">
+            <span>Landmarks & Parks</span>
+          </button> 
+          <button class="category-tab" data-category="food">
+            <img src="../Pictures/food-black.png" alt="Foods">
+            <span>Foods & Tambay Spots</span>
+          </button>
+          <button class="category-tab" data-category="arts">
+            <img src="../Pictures/arts-black.png" alt="Arts">
+            <span>Arts & Culture</span>
+          </button>
+          <button class="category-tab" data-category="mall">
+            <img src="../Pictures/mall-black.png" alt="Malls">
+            <span>Malls & Entertainment</span>
+          </button>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section">
+          <h2 class="section-title">All Spots in Quezon City</h2>
+
+        <div class="spots-grid">
+          <!-- Spot Card 1 -->
+          <div class="spot-card" data-category="landmark">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Quezon Memorial Circle">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Quezon Memorial Circle</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-value">4.5</span>
+              </div>
+              <p class="spot-location">Elliptical Road, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 2 -->
+          <div class="spot-card" data-category="landmark">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="La Mesa Eco Park">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">La Mesa Eco Park</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-value">4.3</span>
+              </div>
+              <p class="spot-location">East Fairview, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 3 -->
+          <div class="spot-card" data-category="food">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Maginhawa Food Street">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Maginhawa Food Street</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-value">4.7</span>
+              </div>
+              <p class="spot-location">Teachers Village, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 4 -->
+          <div class="spot-card" data-category="food">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Tomas Morato">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Tomas Morato</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-value">4.4</span>
+              </div>
+              <p class="spot-location">Restaurant district in Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 5 -->
+          <div class="spot-card" data-category="arts">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Jorge B. Vargas Museum">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Jorge B. Vargas Museum</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-value">4.6</span>
+              </div>
+              <p class="spot-location">UP Diliman, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 6 -->
+          <div class="spot-card" data-category="arts">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Ateneo Art Gallery">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Ateneo Art Gallery</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-value">4.8</span>
+              </div>
+              <p class="spot-location">Katipunan Avenue, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 7 -->
+          <div class="spot-card" data-category="mall">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="SM North EDSA">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">SM North EDSA</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-value">4.2</span>
+              </div>
+              <p class="spot-location">North Avenue, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 8 -->
+          <div class="spot-card" data-category="mall">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Eastwood City">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Eastwood City</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-value">4.4</span>
+              </div>
+              <p class="spot-location">Barangay Bagumbayan, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+
+          <!-- Spot Card 9 -->
+          <div class="spot-card" data-category="mall">
+            <div class="spot-image">
+              <img src="../Pictures/LoginLogo.jpg" alt="Centris Walk">
+              <button class="favorite-btn">
+                <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-icon">
+              </button>
+            </div>
+            <div class="spot-info">
+              <h3 class="spot-name">Centris Walk</h3>
+              <div class="spot-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-value">4.1</span>
+              </div>
+              <p class="spot-location">EDSA, Quezon City, Philippines</p>
+              <button class="see-more-btn">See more</button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="spotModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="11" fill="white" stroke="#6b7280" stroke-width="2"/>
+          <path d="M8 8l8 8M16 8l-8 8" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="modal-category">
+        <span id="modalCategory">Landmark</span>
+      </div>
+      
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="Spot image">
+      </div>
+      
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle">Quezon Memorial Circle</h2>
+        
+        <div class="modal-rating">
+          <span class="stars" id="modalStars">★★★★★</span>
+          <span class="rating-value" id="modalRating">4.5</span>
+        </div>
+        
+        <div class="modal-info">
+          <div class="info-row">
+            <span class="info-label">Address:</span>
+            <span class="info-value" id="modalAddress">Elliptical Road, Diliman, Quezon City</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="info-label">Description:</span>
+            <span class="info-value" id="modalDescription">A Quezon City park with the 66-meter Quezon Memorial Shrine.</span>
+          </div>
+        </div>
+        
+        <div class="modal-buttons">
+          <button class="modal-book">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="white" stroke-width="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Book
+          </button>
+          <a href="description.html" class="modal-see-more">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 16V12M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            See More
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Heart favorite toggle functionality
+    document.querySelectorAll('.favorite-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.toggle('favorited');
+      });
+    });
+
+    // Modal functionality
+    const spotData = [
+      {
+        category: 'Landmark',
+        name: 'Quezon Memorial Circle',
+        address: 'Elliptical Road, Quezon City, Philippines',
+        description: 'A Quezon City park with the 66-meter Quezon Memorial Shrine.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.5,
+        stars: '★★★★★'
+      },
+      {
+        category: 'Landmark',
+        name: 'La Mesa Eco Park',
+        address: 'East Fairview, Quezon City, Philippines',
+        description: 'A 33-hectare eco park perfect for outdoor activities, picnics, and nature walks.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.3,
+        stars: '★★★★☆'
+      },
+      {
+        category: 'Restaurant',
+        name: 'Maginhawa Food Street',
+        address: 'Teachers Village, Quezon City, Philippines',
+        description: 'A popular food street featuring a variety of restaurants, cafes, and street food vendors.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.7,
+        stars: '★★★★★'
+      },
+      {
+        category: 'Restaurant',
+        name: 'Tomas Morato',
+        address: 'Restaurant district in Quezon City, Philippines',
+        description: 'A bustling restaurant district known for its diverse dining options and nightlife.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.4,
+        stars: '★★★★☆'
+      },
+      {
+        category: 'Museum',
+        name: 'Jorge B. Vargas Museum',
+        address: 'UP Diliman, Quezon City, Philippines',
+        description: 'A museum showcasing Filipino art and cultural artifacts at the University of the Philippines.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.6,
+        stars: '★★★★★'
+      },
+      {
+        category: 'Museum',
+        name: 'Ateneo Art Gallery',
+        address: 'Katipunan Avenue, Quezon City, Philippines',
+        description: 'Contemporary art gallery featuring Filipino and international artworks.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.8,
+        stars: '★★★★★'
+      },
+      {
+        category: 'Mall',
+        name: 'SM North EDSA',
+        address: 'North Avenue, Quezon City, Philippines',
+        description: 'One of the largest shopping malls in the Philippines, featuring retail stores, dining, and entertainment.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.2,
+        stars: '★★★★☆'
+      },
+      {
+        category: 'Mall',
+        name: 'Eastwood City',
+        address: 'Business/Bayanihan, Quezon City, Philippines',
+        description: 'A vibrant mixed-use development with shopping, dining, entertainment, and residential spaces.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.4,
+        stars: '★★★★☆'
+      },
+      {
+        category: 'Mall',
+        name: 'Centris Walk',
+        address: 'EDSA, Quezon City, Philippines',
+        description: 'A lifestyle and entertainment complex with shops, restaurants, and a cinema.',
+        image: '../Pictures/LoginLogo.jpg',
+        rating: 4.1,
+        stars: '★★★★☆'
+      }
+    ];
+
+    function openModal(index) {
+      const spot = spotData[index];
+      document.getElementById('modalCategory').textContent = spot.category;
+      document.getElementById('modalTitle').textContent = spot.name;
+      document.getElementById('modalAddress').textContent = spot.address;
+      document.getElementById('modalDescription').textContent = spot.description;
+      document.getElementById('modalImage').src = spot.image;
+      document.getElementById('modalStars').textContent = spot.stars;
+      document.getElementById('modalRating').textContent = spot.rating;
+      document.getElementById('spotModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('spotModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('spotModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Add click event to all See More buttons
+    document.querySelectorAll('.see-more-btn').forEach((btn, index) => {
+      btn.addEventListener('click', () => openModal(index));
+    });
+
+    // Category filter functionality
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const sectionTitle = document.querySelector('.section-title');
+    const spotCards = document.querySelectorAll('.spot-card');
+    
+    const categoryTitles = {
+      'all': 'All Spots in Quezon City',
+      'landmark': 'Visit Landmarks & Parks in Quezon City',
+      'food': 'Visit Foods & Tambay Spots in Quezon City',
+      'arts': 'Visit Arts & Culture in Quezon City',
+      'mall': 'Visit Malls & Entertainment in Quezon City'
+    };
+
+    categoryTabs.forEach((tab) => {
+      tab.addEventListener('click', function() {
+        const selectedCategory = this.getAttribute('data-category');
+        
+        // Remove active class from all tabs
+        categoryTabs.forEach(t => t.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        this.classList.add('active');
+        
+        // Update section title
+        sectionTitle.textContent = categoryTitles[selectedCategory];
+        
+        // Filter cards
+        spotCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

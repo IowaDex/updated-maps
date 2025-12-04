@@ -1,0 +1,582 @@
+:root{
+  --brand:#4B5E3A;
+  --brand-600:#4B5E3A;
+  --brand-700:#3F4F31;
+  --brand-800:#323F27;
+  --brand-100:#E7EDE0;
+  --brand-contrast:#fff;
+  --font-brand: 'Poppins', 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --text:#0b1528;
+  --muted:#64748b;
+}
+
+/* Reset */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family: var(--font-brand);
+  color:var(--text);
+  background:#f3f4f6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   Header
+   =========================== */
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #4B5E3A;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background: rgba(75, 94, 58, 0.1);
+  transform: translateX(-2px);
+}
+
+.back-btn svg {
+  flex-shrink: 0;
+}
+
+.header{
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.header-content{
+  max-width:1600px;
+  margin:0 auto;
+  padding:0 40px;
+  height: 70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-logo{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.brand-name{
+  font-size:16px;
+  font-weight:700;
+  color:#1f2937;
+}
+
+.user-profile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.user-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+}
+
+.user-name{
+  font-size:14px;
+  font-weight:700;
+  color:#1f2937;
+}
+
+.user-email{
+  font-size:12px;
+  color:#6b7280;
+}
+
+.user-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #e5e7eb;
+}
+
+/* ===========================
+   Main Content
+   =========================== */
+
+.main-content{
+  height:calc(100vh - 73px);
+  overflow:hidden;
+}
+
+.content-wrapper{
+  display:grid;
+  grid-template-columns:480px 1fr;
+  height:100%;
+}
+
+/* ===========================
+   Booking Panel (Left)
+   =========================== */
+
+.booking-panel{
+  background:#f3f4f6;
+  padding:32px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.trip-header{
+  background:var(--brand);
+  color:#ffffff;
+  padding:32px 28px 40px;
+  border-radius:12px 12px 0 0;
+  position:relative;
+}
+
+.trip-header::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:30px;
+  background:#f3f4f6;
+  border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.trip-title{
+  font-size:18px;
+  font-weight:600;
+  margin:0 0 8px;
+  opacity:0.9;
+}
+
+.booking-title{
+  font-size:32px;
+  font-weight:800;
+  margin:0 0 24px;
+  line-height:1.2;
+}
+
+.trip-info{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.info-item{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.info-label{
+  font-size:13px;
+  opacity:0.9;
+  font-weight:500;
+}
+
+.info-value{
+  font-size:16px;
+  font-weight:700;
+}
+
+/* Sections */
+.section{
+  background:#ffffff;
+  padding:24px;
+  border-radius:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
+  margin-top:-15px;
+  position:relative;
+  z-index:1;
+}
+
+.section-title{
+  font-size:18px;
+  font-weight:700;
+  color:#1f2937;
+  margin:0 0 20px;
+}
+
+/* Vehicle Selection */
+.vehicle-options{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.vehicle-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  border:2px solid #e5e7eb;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .2s;
+  background:#ffffff;
+}
+
+.vehicle-card:hover{
+  border-color:#d1d5db;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.vehicle-card.selected{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#ffffff;
+}
+
+.vehicle-info{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.vehicle-icon{
+  flex-shrink:0;
+}
+
+.vehicle-details{
+  display:flex;
+  flex-direction:column;
+}
+
+.vehicle-name{
+  font-size:15px;
+  font-weight:600;
+}
+
+.vehicle-card.selected .vehicle-name{
+  color:#ffffff;
+}
+
+.vehicle-price{
+  font-size:16px;
+  font-weight:700;
+  color:#1f2937;
+}
+
+.vehicle-card.selected .vehicle-price{
+  color:#ffffff;
+}
+
+.vehicle-price-selected{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* Payment Method */
+.payment-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.payment-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px;
+  border:2px solid #e5e7eb;
+  border-radius:8px;
+  background:#ffffff;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:var(--font-brand);
+  font-size:14px;
+  font-weight:600;
+  color:#1f2937;
+}
+
+.payment-btn:hover{
+  border-color:#d1d5db;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.payment-btn.active{
+  border-color:var(--brand);
+  background:#f9fafb;
+}
+
+.payment-btn.see-more{
+  justify-content:space-between;
+}
+
+/* Total Section */
+.total-section{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 24px;
+  background:#ffffff;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
+}
+
+.total-label{
+  font-size:16px;
+  font-weight:600;
+  color:#1f2937;
+}
+
+.total-amount{
+  font-size:20px;
+  font-weight:700;
+  color:#1f2937;
+}
+
+/* Action Buttons */
+.action-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:auto;
+}
+
+.btn-confirm{
+  width:100%;
+  padding:16px;
+  background:var(--brand);
+  color:#ffffff;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .2s;
+  font-family:var(--font-brand);
+}
+
+.btn-confirm:hover{
+  background:var(--brand-700);
+}
+
+.btn-cancel{
+  width:100%;
+  padding:14px;
+  background:transparent;
+  color:#6b7280;
+  border:0;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:color .2s;
+  font-family:var(--font-brand);
+  text-decoration:underline;
+}
+
+.btn-cancel:hover{
+  color:#1f2937;
+}
+
+/* ===========================
+   Map Panel (Right)
+   =========================== */
+
+.map-panel{
+  position:relative;
+  height:100%;
+  overflow:hidden;
+}
+
+.map-container{
+  width:100%;
+  height:100%;
+}
+
+.map-container .leaflet-container{
+  width:100%;
+  height:100%;
+}
+
+/* Custom Map Markers */
+.custom-marker{
+  background:transparent;
+  border:0;
+}
+
+.marker-home{
+  width:40px;
+  height:40px;
+  background:#3b5bdb;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px rgba(59,91,219,0.4);
+}
+
+.marker-home svg{
+  transform:rotate(45deg);
+}
+
+.marker-destination{
+  width:30px;
+  height:30px;
+  background:#ef4444;
+  border-radius:50%;
+  border:4px solid #ffffff;
+  box-shadow:0 4px 12px rgba(239,68,68,0.4);
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+
+@media (max-width: 1200px){
+  .content-wrapper{
+    grid-template-columns:420px 1fr;
+  }
+  
+  .booking-panel{
+    padding:24px;
+  }
+}
+
+@media (max-width: 992px){
+  .content-wrapper{
+    grid-template-columns:1fr;
+  }
+  
+  .map-panel{
+    display:none;
+  }
+  
+  .main-content{
+    height:auto;
+  }
+  
+  .booking-panel{
+    max-width:600px;
+    margin:0 auto;
+  }
+}
+
+@media (max-width: 768px){
+  .header-content{
+    padding:0 20px;
+  }
+  
+  .user-email{
+    display:none;
+  }
+  
+  .booking-panel{
+    padding:20px;
+  }
+  
+  .trip-header{
+    padding:24px 20px;
+  }
+  
+  .booking-title{
+    font-size:28px;
+  }
+  
+  .section{
+    padding:20px;
+  }
+  
+  .payment-options{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 480px){
+  .brand-name{
+    font-size:14px;
+  }
+  
+  .user-name{
+    font-size:13px;
+  }
+  
+  .booking-title{
+    font-size:24px;
+  }
+  
+  .trip-info{
+    flex-direction:column;
+    gap:12px;
+  }
+  
+  .vehicle-card{
+    padding:16px;
+  }
+  
+  .vehicle-name{
+    font-size:14px;
+  }
+  
+  .vehicle-price{
+    font-size:15px;
+  }
+}
+
+/* ===========================
+   Leaflet Routing Machine Override
+   =========================== */
+
+/* Hide routing instructions panel */
+.leaflet-routing-container{
+  display:none !important;
+}
+
+/* Hide routing control interface */
+.leaflet-routing-alternatives-container{
+  display:none !important;
+}
+
+/* Hide routing geocoder */
+.leaflet-routing-geocoders{
+  display:none !important;
+}
+
+/* Ensure route line appears above other elements but below markers */
+.leaflet-routing-container .leaflet-routing-alt{
+  display:none !important;
+}

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Museum of Fine Arts - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="Css/description.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="sidebar-header">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <img src="../Pictures/logo1.png" alt="Journeolink" class="sidebar-logo">
+        <span class="sidebar-brand">JOURNEOLINK</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html">
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Title Section -->
+        <div class="title-section">
+          <h1 class="page-title">National Museum of Fine Arts</h1>
+          <div class="title-actions">
+            <button class="favorite-header-btn">
+              <img src="../Pictures/heartshape.png" alt="Favorite" class="heart-header-icon">
+            </button>
+            <button class="share-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M8.7 13.5l6.6 3.75M8.7 10.5l6.6-3.75" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Image Gallery -->
+        <div class="image-gallery">
+          <div class="main-image">
+            <img src="../Pictures/LoginLogo.jpg" alt="National Museum of Fine Arts">
+            <button class="see-all-photos-btn" onclick="openPhotoModal()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                <path d="M3 16l5-5 4 4 5-5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              See all photos
+            </button>
+          </div>
+          <div class="thumbnail-grid">
+            <img src="../Pictures/LoginLogo.jpg" alt="Gallery 1">
+            <img src="../Pictures/LoginLogo.jpg" alt="Gallery 2">
+            <img src="../Pictures/LoginLogo.jpg" alt="Gallery 3">
+          </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav">
+          <button class="tab-link active" data-target="overview">Overview</button>
+          <button class="tab-link" data-target="availability">Availability</button>
+          <button class="tab-link" data-target="location">Location</button>
+          <button class="tab-link" data-target="reviews">Reviews</button>
+        </div>
+
+        <!-- Overview Section -->
+        <section class="overview-section" id="overview">
+          <h2 class="section-title">Overview</h2>
+          <p class="overview-text">
+            The National Museum of the Philippines (Filipino: Pambansang Museo ng Pilipinas), is an umbrella government organization that oversees a number of national museums in the Philippines including ethnographic, anthropological, archaeological and visual arts collections. Since 1998, the National Museum has been the regulatory and enforcement agency of the Government of the Philippines in the restoration and preservation of important cultural properties, archaeological and ethnographic sites nationwide.
+          </p>
+        </section>
+
+        <!-- Availability Section -->
+        <section class="overview-section" id="availability">
+          <h2 class="section-title">Availability</h2>
+          <p class="overview-text">
+            The National Museum of Fine Arts is open to visitors. Please check the official schedule for visiting hours and availability.
+          </p>
+        </section>
+
+        <!-- Location Section -->
+        <section class="location-section" id="location">
+          <h2 class="section-title">Location</h2>
+          <div class="map-container" id="map"></div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section class="reviews-section" id="reviews">
+          <h2 class="section-title">Customer Reviews</h2>
+          
+          <div class="reviews-summary">
+            <div class="rating-large">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFA500">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span class="rating-number">4.9</span>
+            </div>
+            <div class="rating-bars">
+              <div class="rating-bar-row">
+                <span class="bar-label">Sort by</span>
+                <div class="rating-bar">
+                  <div class="bar-fill" style="width: 90%;"></div>
+                </div>
+                <span class="bar-count">Most recommended</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="bar-label">Filter by</span>
+                <div class="rating-bar">
+                  <div class="bar-fill green" style="width: 80%;"></div>
+                </div>
+                <span class="bar-count">With Photos</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="bar-label"></span>
+                <div class="rating-bar">
+                  <div class="bar-fill gray" style="width: 70%;"></div>
+                </div>
+                <span class="bar-count">English (24)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review Items -->
+          <div class="review-list">
+            <div class="review-item">
+              <div class="review-header">
+                <div class="reviewer-info">
+                  <img src="../Pictures/logo1.png" alt="JM" class="reviewer-avatar">
+                  <div>
+                    <div class="reviewer-name">JM, Doe</div>
+                    <div class="review-stars">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="review-text">
+                The Loveliest Museum is beautiful place to come. Made with crawling filipino arts and advance accessories. It is enormous, you need a consistent to see all the show-stoppers they have there.
+              </p>
+            </div>
+
+            <div class="review-item">
+              <div class="review-header">
+                <div class="reviewer-info">
+                  <img src="../Pictures/logo1.png" alt="JM" class="reviewer-avatar">
+                  <div>
+                    <div class="reviewer-name">JM, Doe</div>
+                    <div class="review-stars">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFA500">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="review-text">
+                This is my top in Manila!
+              </p>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="page-btn">1</button>
+            <button class="page-btn">2</button>
+          </div>
+        </section>
+
+        <!-- You Might Also Like -->
+        <section class="suggestions-section">
+          <h2 class="section-title">You might also like...</h2>
+          <div class="suggestions-grid">
+            <div class="suggestion-card">
+              <img src="../Pictures/LoginLogo.jpg" alt="Museo Orlina">
+              <div class="suggestion-info">
+                <h3 class="suggestion-name">Museo Orlina</h3>
+                <div class="suggestion-rating">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <span class="rating-text">4,567</span>
+                </div>
+                <p class="suggestion-desc">Museum of Filipino Art PH (6.5 km from the Landmark)</p>
+              </div>
+            </div>
+
+            <div class="suggestion-card">
+              <img src="../Pictures/LoginLogo.jpg" alt="National Museum">
+              <div class="suggestion-info">
+                <h3 class="suggestion-name">National Museum of Anthropology</h3>
+                <div class="suggestion-rating">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <span class="rating-text">1,234</span>
+                </div>
+                <p class="suggestion-desc">Museum in Metro Manila, Philippines</p>
+              </div>
+            </div>
+
+            <div class="suggestion-card">
+              <img src="../Pictures/LoginLogo.jpg" alt="Pinto Museum">
+              <div class="suggestion-info">
+                <h3 class="suggestion-name">Pinto Museum</h3>
+                <div class="suggestion-rating">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#e5e7eb">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <span class="rating-text">3,456</span>
+                </div>
+                <p class="suggestion-desc">Museum in Antipolo, Philippines</p>
+              </div>
+            </div>
+
+            <div class="suggestion-card">
+              <img src="../Pictures/LoginLogo.jpg" alt="Ayala Museum">
+              <div class="suggestion-info">
+                <h3 class="suggestion-name">Ayala Museum</h3>
+                <div class="suggestion-rating">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFA500">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#e5e7eb">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <span class="rating-text">2,345</span>
+                </div>
+                <p class="suggestion-desc">Museum in Makati City, Philippines</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column (Sidebar) -->
+      <aside class="right-column">
+        <!-- Booking Card -->
+        <div class="booking-card">
+          <h3 class="booking-title">Reserve free of charge!</h3>
+          <p class="booking-subtitle">Good news! No costs to book.</p>
+          <div class="price-display">
+            <span class="price-label">From</span>
+            <span class="price-amount">₱280.00</span>
+          </div>
+         <button class="reserve-btn" onclick="window.location.href='withdriver.html'">
+  Book A Driver
+</button>
+
+          <button class="send-ticket-btn" onclick="window.location.href='rentcar.html'">
+  Rent a Car
+</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2024 Journeolink | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- Photo Gallery Modal -->
+  <div class="photo-modal" id="photoModal">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h2 class="photo-modal-title">All Photos</h2>
+        <button class="photo-modal-close" onclick="closePhotoModal()">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="photo-modal-grid">
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 1">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 2">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 3">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 4">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 5">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 6">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 7">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 8">
+        </div>
+        <div class="photo-modal-item">
+          <img src="../Pictures/LoginLogo.jpg" alt="Photo 9">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Heart favorite toggle
+    document.querySelector('.favorite-header-btn').addEventListener('click', function() {
+      this.classList.toggle('favorited');
+    });
+
+    // Tab switching with scroll to section
+    document.querySelectorAll('.tab-link').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+        // Add active class to clicked tab
+        this.classList.add('active');
+        
+        // Scroll to the target section
+        const targetId = this.getAttribute('data-target');
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          const headerHeight = document.querySelector('.header').offsetHeight;
+          const targetPosition = targetSection.offsetTop - headerHeight - 20;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Photo modal functions
+    function openPhotoModal() {
+      document.getElementById('photoModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('photoModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePhotoModal();
+      }
+    });
+  </script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // Initialize Leaflet map for National Museum of Fine Arts
+    // Coordinates: 14.5832° N, 120.9795° E (Manila, Philippines)
+    const map = L.map('map', {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      touchZoom: false,
+      dragging: false
+    }).setView([14.5832, 120.9795], 15);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Add marker for National Museum of Fine Arts
+    const marker = L.marker([14.5832, 120.9795]).addTo(map);
+    marker.bindPopup('<b>National Museum of Fine Arts</b><br>Manila, Philippines').openPopup();
+  </script>
+</body>
+</html>

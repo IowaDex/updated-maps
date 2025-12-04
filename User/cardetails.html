@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/cardetails.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="sidebar-header">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <img src="../Pictures/logo1.png" alt="Journeolink" class="sidebar-logo">
+        <span class="sidebar-brand">JOURNEOLINK</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Jenn Mercado</span>
+          <span class="user-email">jennmercado@gmail.com</span>
+        </div>
+        <a href="UserProfile.html">
+          <img src="../Pictures/logo1.png" alt="User" class="user-avatar">
+        </a>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="homepage.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <a href="rentcar.html" class="nav-item active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="8" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Cars</span>
+          </a>
+
+          <a href="messages.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Messages</span>
+          </a>
+
+          <a href="history.html" class="nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>History</span>
+          </a>
+
+          <div class="nav-section-title">Vehicle Categories</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>SUV</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>VAN</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Sedan</span>
+          </label>
+
+          <div class="nav-section-title">Transmission</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Manual</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Automatic</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Semi-auto</span>
+          </label>
+
+          <div class="nav-section-title">Seat Capacity</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>4 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>6 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>9 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>12 seater</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>16 seater</span>
+          </label>
+
+          <div class="nav-section-title">Fuel Type</div>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Diesel</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Hybrid</span>
+          </label>
+
+          <label class="filter-item">
+            <input type="checkbox" class="filter-checkbox">
+            <span>Electric</span>
+          </label>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="nav-section-title">GENERAL</div>
+          <a href="UserProfile.html" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="nav-item footer-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v6m0 6v6m8.66-7.5l-5.2 3M8.54 14l-5.2 3m13.66 0l-5.2-3M8.54 10l-5.2-3"/>
+            </svg>
+            <span>Settings</span>
+          </a>
+          <a href="Login.html" class="nav-item footer-item logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="content-section">
+          <div class="car-details-layout">
+            <!-- Left Column -->
+            <div class="left-column">
+              <!-- Car Header -->
+              <div class="car-header">
+                <div>
+                  <h1 class="car-title">Toyota Camry 2023</h1>
+                  <div class="car-rating">
+                    <div class="stars">
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star">★</span>
+                    </div>
+                    <span class="review-count">350+ Reviews</span>
+                  </div>
+                </div>
+                <div class="car-price-tag">
+                  <div class="price">₱1,000</div>
+                  <div class="price-period">Per Day</div>
+                </div>
+              </div>
+
+              <!-- Main Image -->
+              <div class="main-image">
+                <img src="../Pictures/logo1.png" alt="Toyota Camry 2023">
+              </div>
+
+              <!-- Thumbnail Gallery -->
+              <div class="thumbnail-gallery">
+                <button class="thumbnail active">
+                  <img src="../Pictures/logo1.png" alt="View 1">
+                </button>
+                <button class="thumbnail">
+                  <img src="../Pictures/logo1.png" alt="View 2">
+                </button>
+                <button class="thumbnail">
+                  <img src="../Pictures/logo1.png" alt="View 3">
+                </button>
+              </div>
+
+              <!-- Description -->
+              <div class="detail-section">
+                <h2 class="section-heading">Description:</h2>
+                <p class="description-text">
+                  Comfortable, luxurious, and perfect for business trips and city driving. Amazing gas mileage! Perfect for city driving and saving money on fuel. Clean and reliable. Easy to park and use. Toyota Camry 2023: Great for business travel and sightseeing. Generous cargo space, ideal for longer trips.
+                </p>
+              </div>
+
+              <!-- Vehicle Owner -->
+              <div class="detail-section">
+                <h2 class="section-heading">Vehicle Owner:</h2>
+                <div class="owner-card">
+                  <img src="../Pictures/logo1.png" alt="Steve Rogers" class="owner-avatar">
+                  <div class="owner-info">
+                    <div class="owner-name">Steve Rogers</div>
+                    <div class="owner-stats">
+                      <div class="stat-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="12" r="10"/>
+                          <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>100+ of bookings completed</span>
+                      </div>
+                      <div class="stat-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="12" r="10"/>
+                          <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>Response time 2 hours</span>
+                      </div>
+                      <div class="stat-item">
+                        <span class="stat-stars">
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star filled">★</span>
+                          <span class="star">★</span>
+                        </span>
+                        <span>4 ratings in total</span>
+                      </div>
+                    </div>
+                    <div class="owner-actions">
+                      <button class="btn-outline">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                          <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        View Profile
+                      </button>
+                      <button class="btn-outline">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Contact Owner
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rental Requirements -->
+              <div class="detail-section">
+                <h2 class="section-heading">Rental Requirements:</h2>
+                <p class="requirements-text">
+                  Renter Eligibility: Must be an adult with a valid driver's license and will be under the vehicle owner's supervision. Renter must present Identification (Passport or valid government-issued IDs includes the driver's license. Che ID: ID with credit period. Proof of Billing. Provide a recent electric or internet bill. Foreign visitors: A confirmed ticket/booking to/outbound flight within 48 hrs. Security Deposit: Security Deposit may vary depending on the type of vehicle. Liability Insurance: Guests are responsible for any damages incurred during the rental period, including but not limited to collision, vandalism, and theft costs.
+                </p>
+                <button class="policy-btn" onclick="openCancellationModal()">Read Cancellation Policy</button>
+              </div>
+
+              <!-- Reviews -->
+              <div class="detail-section">
+                <div class="reviews-header">
+                  <h2 class="section-heading">Reviews</h2>
+                  <div class="review-badge">4.5</div>
+                </div>
+
+                <div class="review-item">
+                  <img src="../Pictures/logo1.png" alt="Alex Stanton" class="reviewer-avatar">
+                  <div class="review-content">
+                    <div class="review-header-info">
+                      <div class="reviewer-name">Alex Stanton</div>
+                      <div class="review-date">21 July 2022</div>
+                    </div>
+                    <div class="review-role">CEO at Bukalapak</div>
+                    <div class="review-stars">
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star">★</span>
+                    </div>
+                    <p class="review-text">
+                      We are very happy with the service from the MORENT App. Morent has low prices and also a large selection of cars with good and comfortable facilities. In addition, the service provided is very friendly and very polite.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="review-item">
+                  <img src="../Pictures/logo1.png" alt="Skyler Dias" class="reviewer-avatar">
+                  <div class="review-content">
+                    <div class="review-header-info">
+                      <div class="reviewer-name">Skyler Dias</div>
+                      <div class="review-date">20 July 2022</div>
+                    </div>
+                    <div class="review-role">CEO at Amazon</div>
+                    <div class="review-stars">
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star filled">★</span>
+                      <span class="star">★</span>
+                    </div>
+                    <p class="review-text">
+                      We are greatly helped by the service of the MORENT Application. Morent has low prices and also a wide variety of cars with good and comfortable facilities. In addition, the service provided is very friendly and very polite.
+                    </p>
+                  </div>
+                </div>
+
+                <button class="show-all-btn">Show All</button>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+              <!-- Specs Card -->
+              <div class="specs-card">
+                <div class="spec-row">
+                  <div class="spec-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Seat Capacity</span>
+                  </div>
+                  <div class="spec-value">5</div>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M2 12h20"/>
+                    </svg>
+                    <span>Mileage Policy</span>
+                  </div>
+                  <div class="spec-value">Unlimited</div>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span>Fuel Type</span>
+                  </div>
+                  <div class="spec-value">Hybrid</div>
+                </div>
+
+                <div class="spec-row">
+                  <div class="spec-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span>Model Year</span>
+                  </div>
+                  <div class="spec-value">2020</div>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div class="features-section">
+                <h3 class="features-title">Details & Features</h3>
+                <div class="features-grid">
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span>GPS Navigation</span>
+                  </div>
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span>Bluetooth</span>
+                  </div>
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 3v4M8 3v4"/>
+                    </svg>
+                    <span>Air Conditioning</span>
+                  </div>
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span>Automatic</span>
+                  </div>
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                      <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>Sunroof</span>
+                  </div>
+                  <div class="feature-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M12 1v6m0 6v6"/>
+                    </svg>
+                    <span>USB Charging</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pickup Details -->
+              <div class="pickup-section">
+                <h3 class="pickup-title">Pickup Date</h3>
+                <input type="date" class="date-input" placeholder="Select a date">
+              </div>
+
+              <div class="pickup-section">
+                <h3 class="pickup-title">Return Date</h3>
+                <input type="date" class="date-input" placeholder="Select a date">
+              </div>
+
+              <!-- Pickup Location -->
+              <div class="location-section">
+                <h3 class="location-title">Pickup Location</h3>
+                <input type="text" class="location-input" placeholder="Location 1">
+              </div>
+
+              <!-- Return Location -->
+              <div class="location-section">
+                <h3 class="location-title">Return Location</h3>
+                <input type="text" class="location-input" placeholder="Location 1">
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="price-breakdown">
+                <h3 class="breakdown-title">Total Price</h3>
+                <div class="price-row">
+                  <span>1 day</span>
+                  <span>1000</span>
+                </div>
+                <div class="price-row">
+                  <span>Unlimited km</span>
+                  <span>0</span>
+                </div>
+                <div class="price-row">
+                  <span>Journeolink fee</span>
+                  <span>500</span>
+                </div>
+              </div>
+
+              <!-- Rent Button -->
+              <button class="rent-car-btn" onclick="openTermsModal()">Rent Car</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Terms and Conditions Modal -->
+  <div id="termsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Confirm Rental and Accept Terms</h2>
+        <button class="close-btn" onclick="closeTermsModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 class="contract-title">Contract Agreement</h3>
+        <ul class="terms-list">
+          <li>
+            <strong>Driver Requirements:</strong> The renter and any authorized drivers must possess a valid and current driver's license appropriate for the vehicle class.
+          </li>
+          <li>
+            <strong>Liability:</strong> The renter is fully responsible for any and all damages, losses, or costs incurred during the rental period that are not covered by the vehicle's insurance policy.
+          </li>
+          <li>
+            <strong>Late Return:</strong> Penalties and late return fees will be applied for the return of the vehicle after the agreed-upon drop-off date and time.
+          </li>
+          <li>
+            <strong>Fuel Policy (Full Tank):</strong> The vehicle will be provided with a full tank of fuel and must be returned with a full tank. Failure to return the vehicle with a full tank will result in a refueling service fee plus the cost of the missing fuel, which will be charged to the renter.
+          </li>
+          <li>
+            <strong>Cancellation:</strong> All cancellations are subject to the platform's Cancellation Policy guidelines, which can be viewed [Link to Cancellation Policy Page].
+          </li>
+        </ul>
+        <div class="fuel-note">
+          <p><strong>Note on Fuel Charges (Car w/o Driver):</strong> For all self-drive rentals, any costs related to refueling the vehicle upon return (if not full) will be automatically added to the final billing statement upon inspection of the car.</p>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="termsCheckbox">
+          <span>I have reviewed and agree to the Terms and Conditions above.</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeTermsModal()">Cancel</button>
+        <button class="btn-accept" onclick="acceptTerms()">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancellation Policy Modal -->
+  <div id="cancellationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Cancellation Policy</h2>
+        <button class="close-btn" onclick="closeCancellationModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="policy-section">
+          <h3>Canceled before owner approval (GCash, Maya)</h3>
+          <p>In case if the booking was canceled by You before owner approval, you will NOT receive a refund of funds paid online. Refund will be ONLY issued when the booking is canceled due to the owner did not accept and receive any owner action within two days.</p>
+        </div>
+        
+        <div class="policy-section">
+          <h3>Canceled before owner approval (Credit/Debit card)</h3>
+          <p>In case if the booking was canceled (either by You or the Owner before the approval, or the Owner did not accept the booking within two days), you will receive full refund of funds paid online.</p>
+        </div>
+        
+        <div class="policy-section">
+          <h3>Canceled after owner approval</h3>
+          <p>If an accepted booking was canceled by the Owner, You will receive full refund of funds paid online.</p>
+          <p>If an accepted booking was canceled by You, the following rules and fees apply:</p>
+          <ul>
+            <li><strong>More than 72 hours before the rental begins:</strong> No fee</li>
+            <li><strong>Less than 72 hours before the rental begins:</strong> Price paid online</li>
+          </ul>
+        </div>
+        
+        <div class="policy-section">
+          <h3>Early Return</h3>
+          <p>If you return the vehicle earlier than your booking end date, you are charged full rental price.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeCancellationModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openTermsModal() {
+      document.getElementById('termsModal').style.display = 'flex';
+    }
+
+    function closeTermsModal() {
+      document.getElementById('termsModal').style.display = 'none';
+    }
+
+    function openCancellationModal() {
+      document.getElementById('cancellationModal').style.display = 'flex';
+    }
+
+    function closeCancellationModal() {
+      document.getElementById('cancellationModal').style.display = 'none';
+    }
+
+    function acceptTerms() {
+      const checkbox = document.getElementById('termsCheckbox');
+      if (checkbox.checked) {
+        alert('Rental confirmed! Thank you for accepting the terms and conditions.');
+        closeTermsModal();
+      } else {
+        alert('Please check the box to agree to the Terms and Conditions.');
+      }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const termsModal = document.getElementById('termsModal');
+      const cancellationModal = document.getElementById('cancellationModal');
+      if (event.target === termsModal) {
+        closeTermsModal();
+      }
+      if (event.target === cancellationModal) {
+        closeCancellationModal();
+      }
+    }
+  </script>
+</body>
+</html>

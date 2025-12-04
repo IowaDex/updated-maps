@@ -1,0 +1,394 @@
+:root{
+  --brand:#4B5E3A;
+  --brand-600:#4B5E3A;
+  --brand-700:#3F4F31;
+  --brand-800:#323F27;
+  --brand-100:#E7EDE0;
+
+  --brand-contrast:#fff;
+  --font-brand: 'Poppins', 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --link:#2b6ef6;
+  --glass-bg:rgba(243,248,238,.92);
+  --glass-border:rgba(255,255,255,.7);
+  --text:#0b1528;
+  --muted:#64748b;
+}
+
+/* Reset */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family: var(--font-brand);
+  color:var(--text);
+  background:#000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   Background / Layout
+   =========================== */
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  --bg-zoom: 100%;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,.18) 55%, rgba(0,0,0,.0) 70%),
+    url('../../Pictures/LoginLogo.jpg');
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, var(--bg-zoom) auto;
+  background-position: center, center 35%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 40px;
+}
+
+/* Brand top-left */
+.brand{
+  position:absolute;
+  top:24px;
+  left:140px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color: rgb(45, 74, 43);
+  font-weight:800;
+  font-size:24px;
+  
+}
+
+.brand .brand-logo{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+
+/* Main grid: left hero text + right login panel */
+.grid{
+ left: 50%;
+  width:100%;
+  max-width:1200px;
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:32px;
+  align-items:center;
+}
+
+/* ===========================
+   Left hero text
+   =========================== */
+
+.left{
+  color: rgb(45, 74, 43);
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+  padding:100px 300px 100px 0;
+  text-align: left;
+  margin-left: -200px;
+}
+
+.kicker{
+  font-weight:900;
+  font-size:64px;
+  line-height:1.02;
+  color:#ffffff
+}
+
+.title{
+  font-size:72px;
+  line-height:1.02;
+  margin:4px 0 20px 0;
+  font-weight:900;
+  color:#ffffff;
+}
+
+.subtitle{
+  font-size:20px;
+  font-weight:600;
+  max-width:550px;
+  color:#ffffff;
+  line-height:1.5;
+  letter-spacing: 1.2px;
+}
+
+.subtitle-line1{
+  font-size:25px;
+  font-weight:600;
+  max-width:550px;
+  color:#ffffff;
+  line-height:1.5;
+  letter-spacing: 0px;
+  margin-bottom: 0;
+}
+
+.subtitle-line2{
+  font-size:18px;
+  font-weight:600;
+  max-width:550px;
+  color:#ffffff;
+  line-height:1.5;
+  letter-spacing: 0px;
+  margin-top: 8px;
+}
+
+/* City chip bottom-left */
+.city{
+  position:absolute;
+  bottom:24px;
+  left:32px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(0,0,0,.45);
+  color:#f9fafb;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* ===========================
+   Login panel (glass card)
+   =========================== */
+
+.panel{
+  justify-self:end;
+  width:100%;
+  max-width:520px;
+  min-height:600px;
+  background: linear-gradient(
+    180deg,
+    rgba(246,251,242,.75),
+    rgba(232,239,225,.70)
+  );
+  border-radius:26px;
+  border:1px solid var(--glass-border);
+  box-shadow:0 24px 60px rgb(45, 74, 43);
+  padding:100px 40px 30px;
+  backdrop-filter: blur(18px);
+}
+
+.panel h3{
+  margin:0 0 4px;
+  font-size:28px;
+  font-weight:800;
+  text-align:center;
+  color:#283618;
+}
+
+.panel p.helper{
+  margin:0 0 24px;
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ===========================
+   Form controls
+   =========================== */
+
+label{
+  display:block;
+  font-size:13px;
+  margin:12px 0 6px;
+  color:#283618;
+  font-weight:600;
+}
+
+.input{
+  position:relative;
+}
+
+input[type=email],
+input[type=password],
+input[type=text]{
+  width:100%;
+  padding:12px 44px 12px 14px;
+  border:1px solid #333333;
+  border-radius:10px;
+  background:#fdfdfb;
+  font-size:14px;
+  outline:none;
+  transition:border-color .18s, box-shadow .18s, background-color .18s;
+}
+
+input::placeholder{
+  color:#a0aec0;
+}
+
+input:focus{
+  border-color:#6b8f4d;
+  box-shadow:0 0 0 2px rgba(107,143,77,.23);
+  background:#ffffff;
+}
+
+/* Password toggle icon */
+.toggle{
+  position:absolute;
+  right:10px;
+  top:2px;
+  bottom:2px;
+  width:34px;
+  display:grid;
+  place-items:center;
+  color:#6b7280;
+  cursor:pointer;
+  background:transparent;
+  border:0;
+  border-radius:8px;
+  padding:0;
+}
+
+.toggle:hover{
+  background:rgba(0,0,0,.04);
+}
+
+/* Forgot password row */
+.row{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:4px;
+  margin-bottom:20px;
+}
+
+.link{
+  color:#2d3748;
+  font-size:12px;
+  text-decoration:none;
+}
+
+.link:hover{
+  text-decoration:underline;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+
+.btn{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  
+}
+
+/* Green primary button */
+.btn-primary{
+  background:#445f30;
+  color:#ffffff;
+  margin-top:0;
+}
+
+.btn-primary:hover{
+  background:#374a26;
+}
+
+/* Divider "or" */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#6b7280;
+  font-size:12px;
+  margin:20px 0;
+}
+
+.divider:before,
+.divider:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:rgba(0,0,0,.12);
+}
+
+/* Google button */
+.btn-google{
+  background:#ffffff;
+  color:#111827;
+  border:1px solid #333333;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  margin-top:20px;
+}
+
+.btn-google:hover{
+  background:#f9fafb;
+  box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+/* ===========================
+   Sign up text
+   =========================== */
+
+.signup{
+  font-size:13px;
+  color:#4b5563;
+  margin-top:50px;
+  text-align:center;
+}
+
+.signup a{
+  color:#111827;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+
+@media (max-width: 1024px){
+  .grid{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .panel{
+    justify-self:center;
+  }
+}
+
+@media (max-width: 640px){
+  .hero{
+    padding:16px;
+  }
+  .left{
+    text-align:center;
+  }
+  .kicker{
+    font-size:40px;
+  }
+  .title{
+    font-size:44px;
+  }
+  .subtitle{
+    margin:0 auto;
+    font-size:16px;
+  }
+  .city{
+    left:16px;
+    bottom:16px;
+  }
+  .panel{
+    padding:24px 20px 26px;
+    max-width:100%;
+  }
+}

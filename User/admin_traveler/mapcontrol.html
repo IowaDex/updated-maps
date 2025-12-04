@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map Controls - Journeolink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="admin_traveler_css/mapcontrol.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <button onclick="history.back()" class="back-btn" title="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <svg class="location-icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="white"/>
+          <circle cx="12" cy="10" r="3" fill="#4B5E3A"/>
+        </svg>
+        <h1 class="page-title">MAP CONTROLS</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Left Panel: Add New Place -->
+      <div class="left-panel">
+        <div class="form-card">
+          <h2 class="form-title">ADD NEW PLACE</h2>
+          
+          <form id="addPlaceForm">
+            <input type="text" id="placeName" class="form-input" placeholder="PLACE NAME" required>
+            
+            <input type="text" id="streetAddress" class="form-input" placeholder="STREET / ADDRESS" required>
+            
+            <input type="text" id="landmarks" class="form-input" placeholder="LANDMARKS AND PARKS" required>
+
+            <label for="categorySelect" style="font-size: 12px; font-weight: 800; color: #4B5E3A; margin-bottom: 4px; display: block;">CATEGORY</label>
+            <select id="categorySelect" class="form-input" required>
+              <option value="">Select Category</option>
+              <option value="landmark">Landmarks & Parks</option>
+              <option value="food">Foods & Tambay Spots</option>
+              <option value="arts">Arts & Culture</option>
+              <option value="mall">Malls & Entertainment</option>
+            </select>
+            
+            <textarea id="description" class="form-input form-textarea" placeholder="DESCRIPTION" rows="3" required></textarea>
+            
+            <div class="coordinates-row">
+              <input type="text" id="latitude" class="form-input coord-input" placeholder="LATITUDE" required>
+              <input type="text" id="longitude" class="form-input coord-input" placeholder="LONGITUDE" required>
+            </div>
+            
+            <button type="button" class="btn-choose-file">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              CHOOSE FILE
+            </button>
+            <input type="file" id="fileInput" class="file-input" accept="image/*">
+            <p class="file-label">NO FILE CHOSEN</p>
+            
+            <button type="submit" class="btn-save">SAVE LOCATION</button>
+          </form>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-card">
+          <div class="filter-header">
+            <span class="filter-title">FILTER BY CATEGORY:</span>
+            <select id="categoryFilter" class="category-dropdown">
+              <option value="all">ALL</option>
+              <option value="landmark">Landmarks & Parks</option>
+              <option value="food">Foods & Tambay Spots</option>
+              <option value="arts">Arts & Culture</option>
+              <option value="mall">Malls & Entertainment</option>
+            </select>
+          </div>
+          
+          <div class="search-row">
+            <input type="text" id="searchPlace" class="search-input" placeholder="SEARCH FOR PLACE...">
+            <button class="btn-search">SEARCH</button>
+          </div>
+          
+          <div class="search-row">
+            <input type="text" id="searchStreet" class="search-input" placeholder="SEARCH FOR STREET...">
+            <button class="btn-search">SEARCH</button>
+          </div>
+          
+          <button type="button" class="btn-reset">RESET</button>
+
+          <div style="margin-top: 20px;">
+            <button type="button" class="btn-locate" id="locateBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Update My Location
+            </button>
+            <div id="locationStatus" style="margin-top: 10px; font-size: 12px; color: #666;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Map -->
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+
+      <!-- Right Panel: Place Information -->
+      <div class="right-panel">
+        <div class="info-card">
+          <h2 class="info-title">PLACE INFORMATION</h2>
+          <div class="info-content">
+            <p class="info-placeholder">Select a location on the map to view details</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <script>
+    // Initialize map
+    const map = L.map('map').setView([14.6760, 121.0437], 13);
+
+    // Add tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Variables for location tracking and markers
+    let userLocationMarker = null;
+    let userLocationCircle = null;
+    let watchId = null;
+    let locationMarkers = [];
+    let qcBoundary = null;
+    let qcArea = null;
+    let routingControl = null;
+    let userLatLng = null;
+
+    // Sample locations data (replace with actual database fetch in production)
+    const locations = [
+      {
+        id: 1,
+        name: "SM City North EDSA",
+        street: "North Avenue corner EDSA",
+        category: "mall",
+        description: "One of the largest shopping malls in the Philippines",
+        latitude: 14.6560,
+        longitude: 121.0294,
+        photo: null
+      },
+      {
+        id: 2,
+        name: "Quezon Memorial Circle",
+        street: "Elliptical Road, Diliman",
+        category: "landmark",
+        description: "A national park and shrine dedicated to President Manuel L. Quezon",
+        latitude: 14.6531,
+        longitude: 121.0498,
+        photo: null
+      },
+      {
+        id: 3,
+        name: "Maginhawa Street Food Park",
+        street: "Maginhawa Street, Teachers Village",
+        category: "food",
+        description: "Popular food hub with various restaurants and cafes",
+        latitude: 14.6399,
+        longitude: 121.0677,
+        photo: null
+      }
+    ];
+
+    // Category icons - using placeholder icons that match the style
+    const categoryIcons = {
+      landmark: L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+      }),
+      food: L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/3050/3050464.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+      }),
+      arts: L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/3655/3655580.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+      }),
+      mall: L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/1198/1198394.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+      })
+    };
+
+    // Helper functions for category
+    function iconForCategory(cat) {
+      switch(String(cat || '').toLowerCase()) {
+        case 'landmark': return categoryIcons.landmark;
+        case 'food': return categoryIcons.food;
+        case 'arts': return categoryIcons.arts;
+        case 'mall': return categoryIcons.mall;
+        default: return categoryIcons.landmark;
+      }
+    }
+
+    function labelForCategory(cat) {
+      switch(String(cat || '').toLowerCase()) {
+        case 'landmark': return 'Landmarks & Parks';
+        case 'food': return 'Foods & Tambay Spots';
+        case 'arts': return 'Arts & Culture';
+        case 'mall': return 'Malls & Entertainment';
+        default: return 'Uncategorized';
+      }
+    }
+
+    // Custom icon for user location
+    const userLocationIcon = L.divIcon({
+      className: 'user-location-icon',
+      html: `
+        <div style="position: relative;">
+          <div style="width: 20px; height: 20px; background: #4285F4; border: 3px solid white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; background: white; border-radius: 50%;"></div>
+        </div>
+      `,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+
+    // Load Quezon City boundary and constrain map
+    fetch("https://nominatim.openstreetmap.org/search.php?q=Quezon+City&polygon_geojson=1&format=json")
+      .then(res => res.json())
+      .then(data => {
+        if (data && data[0] && data[0].geojson) {
+          const geo = data[0].geojson;
+          qcBoundary = L.geoJSON(geo, {
+            style: { color: "red", weight: 2, fill: false }
+          }).addTo(map);
+
+          // Store QC area for point-in-polygon checks
+          qcArea = turf.polygon(geo.coordinates);
+
+          // Fit map to QC bounds
+          const bounds = qcBoundary.getBounds();
+          map.fitBounds(bounds);
+
+          // Constrain map to Quezon City only
+          try {
+            const padded = bounds.pad(0.02); // small padding for nicer drag
+            map.setMaxBounds(padded);
+            map.options.maxBoundsViscosity = 1.0; // prevent dragging outside
+            
+            // Set zoom limits: min zoom shows whole QC, max zoom for detail
+            const minZoomLevel = map.getBoundsZoom(bounds); // Get zoom level that fits QC
+            map.setMinZoom(minZoomLevel); // Don't allow zooming out beyond QC view
+            map.setMaxZoom(18); // Allow zooming in for street-level detail
+            
+            // Now fit to bounds after setting zoom limits
+            map.fitBounds(bounds);
+          } catch (e) {
+            console.warn('Bounds constraint failed', e);
+          }
+
+          // Start location tracking after QC boundary is loaded
+          startLocationTracking();
+          
+          // Add initial test location markers
+          addMarkers(locations);
+        }
+      })
+      .catch(err => {
+        console.error('Failed to load QC boundary:', err);
+        // Start location tracking anyway
+        startLocationTracking();
+        // Add markers even if boundary fails
+        addMarkers(locations);
+      });
+
+    // Function to get icon for category
+    function getIconForCategory(category) {
+      return iconForCategory(category);
+    }
+
+    // Function to add markers to map (filtered by category and QC bounds)
+    function addMarkers(filteredLocations) {
+      // Remove existing markers
+      locationMarkers.forEach(obj => map.removeLayer(obj.marker));
+      locationMarkers = [];
+
+      filteredLocations.forEach(place => {
+        // Check if point is within Quezon City
+        if (qcArea) {
+          const point = turf.point([place.longitude, place.latitude]);
+          if (!turf.booleanPointInPolygon(point, qcArea)) {
+            return; // Skip markers outside QC
+          }
+        }
+
+        const icon = iconForCategory(place.category);
+        const marker = L.marker([place.latitude, place.longitude], { icon })
+          .addTo(map)
+          .bindPopup(`<b>${place.name}</b><br>${place.description || ''}`);
+
+        marker.on('click', function() {
+          showPlaceDetails(place);
+          // Create route from user location to clicked place
+          if (userLatLng) {
+            createRoute(userLatLng, L.latLng(place.latitude, place.longitude));
+          }
+        });
+
+        locationMarkers.push({ marker, place });
+      });
+    }
+
+    // Function to create route between user location and destination
+    function createRoute(start, end) {
+      // Remove existing route if any
+      if (routingControl) {
+        map.removeControl(routingControl);
+      }
+
+      // Create new route
+      routingControl = L.Routing.control({
+        waypoints: [start, end],
+        routeWhileDragging: false,
+        addWaypoints: false,
+        draggableWaypoints: false,
+        fitSelectedRoutes: true,
+        showAlternatives: false,
+        lineOptions: {
+          styles: [
+            // Outline
+            { color: '#1a56c0', opacity: 0.5, weight: 8 },
+            // Main route line (Waze-style blue)
+            { color: '#4285F4', opacity: 0.9, weight: 6 }
+          ],
+          extendToWaypoints: true,
+          missingRouteTolerance: 0
+        },
+        createMarker: function() { return null; }, // Don't create default markers
+        router: L.Routing.osrmv1({
+          serviceUrl: 'https://router.project-osrm.org/route/v1'
+        })
+      }).addTo(map);
+
+      routingControl.on('routesfound', function(e) {
+        const route = e.routes[0];
+        const distance = (route.summary.totalDistance / 1000).toFixed(2);
+        const time = Math.round(route.summary.totalTime / 60);
+        
+        console.log(`Route: ${distance} km, ${time} minutes`);
+      });
+    }
+
+    // Function to show place details in right panel
+    function showPlaceDetails(place) {
+      const infoContent = document.querySelector('.info-content');
+      
+      const streetLine = place.street ? `<div style="margin: 6px 0; color: #475569; font-weight: 700;">${place.street}</div>` : '';
+      const photoBlock = place.photo ? `<div style="margin: 8px 0 10px;"><img src="${place.photo}" alt="${place.name}" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0;"/></div>` : '';
+
+      infoContent.innerHTML = `
+        <div style="padding: 10px;">
+          <h3 style="margin: 0 0 8px; color: #1f2937; font-weight: 900;">${place.name}</h3>
+          <span style="display: inline-block; padding: 4px 12px; background: #4B5E3A; color: white; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 8px;">${labelForCategory(place.category)}</span>
+          ${streetLine}
+          ${photoBlock}
+          <p style="color: #64748b; font-size: 13px; line-height: 1.6;">${place.description || 'No description available'}</p>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+            <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;"><strong style="color: #1f2937;">Coordinates:</strong></div>
+            <div style="font-size: 12px; color: #64748b;">Lat: ${place.latitude.toFixed(6)}</div>
+            <div style="font-size: 12px; color: #64748b;">Lng: ${place.longitude.toFixed(6)}</div>
+          </div>
+          <button onclick="clearRoute()" style="width: 100%; margin-top: 12px; padding: 10px; background: #dc2626; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">Clear Route</button>
+        </div>
+      `;
+    }
+
+    // Function to clear route
+    window.clearRoute = function() {
+      if (routingControl) {
+        map.removeControl(routingControl);
+        routingControl = null;
+      }
+    };
+
+    // Function to update user location on map
+    function updateUserLocation(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+
+      // Update status
+      const statusEl = document.getElementById('locationStatus');
+      statusEl.textContent = `Location updated: ${new Date().toLocaleTimeString()}`;
+      statusEl.style.color = '#4B5E3A';
+
+      console.log('Location:', { lat, lng, accuracy });
+
+      // Check if user is inside Quezon City
+      let insideQC = true;
+      if (qcArea) {
+        const point = turf.point([lng, lat]);
+        insideQC = turf.booleanPointInPolygon(point, qcArea);
+        if (!insideQC) {
+          statusEl.textContent = 'Your location is outside Quezon City';
+          statusEl.style.color = '#f59e0b';
+        }
+      }
+
+      // Remove existing marker and circle if they exist
+      if (userLocationMarker) {
+        map.removeLayer(userLocationMarker);
+      }
+      if (userLocationCircle) {
+        map.removeLayer(userLocationCircle);
+      }
+
+      // Always show actual location
+      const displayLat = lat;
+      const displayLng = lng;
+
+      // Add accuracy circle
+      userLocationCircle = L.circle([displayLat, displayLng], {
+        radius: accuracy,
+        color: '#4285F4',
+        fillColor: '#4285F4',
+        fillOpacity: 0.1,
+        weight: 1
+      }).addTo(map);
+
+      // Add user location marker
+      userLocationMarker = L.marker([displayLat, displayLng], {
+        icon: userLocationIcon
+      }).addTo(map);
+
+      const locationLabel = 'Your Location';
+      userLocationMarker.bindPopup(`
+        <b>${locationLabel}</b><br>
+        Lat: ${displayLat.toFixed(6)}<br>
+        Lng: ${displayLng.toFixed(6)}<br>
+        Accuracy: ±${accuracy.toFixed(0)}m<br>
+        <small>Time: ${new Date().toLocaleTimeString()}</small>
+        ${!insideQC ? '<br><em style="color: #f59e0b;">Outside Quezon City</em>' : ''}
+      `).openPopup();
+
+      // Center map on your actual location
+      map.setView([displayLat, displayLng], 15);
+
+      // Update coordinate inputs with actual location
+      document.getElementById('latitude').value = displayLat.toFixed(6);
+      document.getElementById('longitude').value = displayLng.toFixed(6);
+      
+      // Store user location for routing
+      userLatLng = L.latLng(displayLat, displayLng);
+    }
+
+    // Function to handle geolocation errors
+    function handleLocationError(error) {
+      const statusEl = document.getElementById('locationStatus');
+      let errorMessage = '';
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          errorMessage = 'Location access denied. Please enable location permissions.';
+          break;
+        case error.POSITION_UNAVAILABLE:
+          errorMessage = 'Location information unavailable.';
+          break;
+        case error.TIMEOUT:
+          errorMessage = 'Location request timed out. Using default Quezon City location.';
+          // Set default QC location when timeout occurs
+          if (qcBoundary) {
+            const center = qcBoundary.getBounds().getCenter();
+            const defaultPosition = {
+              coords: {
+                latitude: center.lat,
+                longitude: center.lng,
+                accuracy: 1000
+              }
+            };
+            updateUserLocation(defaultPosition);
+          } else {
+            // Use hardcoded QC center
+            const defaultPosition = {
+              coords: {
+                latitude: 14.6760,
+                longitude: 121.0437,
+                accuracy: 1000
+              }
+            };
+            updateUserLocation(defaultPosition);
+          }
+          break;
+        default:
+          errorMessage = 'An unknown error occurred.';
+      }
+      console.warn('Geolocation error:', errorMessage);
+      statusEl.textContent = errorMessage;
+      statusEl.style.color = '#f59e0b';
+    }
+
+    // Start real-time location tracking
+    function startLocationTracking() {
+      const statusEl = document.getElementById('locationStatus');
+      if ('geolocation' in navigator) {
+        statusEl.textContent = 'Getting your location...';
+        statusEl.style.color = '#666';
+
+        // Get current position with high accuracy
+        navigator.geolocation.getCurrentPosition(
+          updateUserLocation,
+          handleLocationError,
+          {
+            enableHighAccuracy: true,
+            timeout: 10000, // Reduced timeout to 10 seconds
+            maximumAge: 5000 // Allow cached location up to 5 seconds old
+          }
+        );
+
+        // Watch position for continuous updates
+        watchId = navigator.geolocation.watchPosition(
+          updateUserLocation,
+          handleLocationError,
+          {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 5000
+          }
+        );
+
+        console.log('Location tracking started');
+      } else {
+        statusEl.textContent = 'Geolocation not supported';
+        statusEl.style.color = '#dc2626';
+        // Use default location if geolocation not supported
+        const defaultPosition = {
+          coords: {
+            latitude: 14.6760,
+            longitude: 121.0437,
+            accuracy: 1000
+          }
+        };
+        updateUserLocation(defaultPosition);
+      }
+    }
+
+    // Stop location tracking
+    function stopLocationTracking() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        console.log('Location tracking stopped');
+      }
+    }
+
+    // Start tracking when page loads
+    startLocationTracking();
+
+    // Manual location update button
+    document.getElementById('locateBtn').addEventListener('click', function() {
+      startLocationTracking();
+    });
+
+    // File input handling
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.querySelector('.file-label');
+    const chooseFileBtn = document.querySelector('.btn-choose-file');
+
+    chooseFileBtn.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        fileLabel.textContent = e.target.files[0].name;
+      } else {
+        fileLabel.textContent = 'NO FILE CHOSEN';
+      }
+    });
+
+    // Map click to get coordinates (only within QC bounds)
+    map.on('click', (e) => {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      // Check if clicked point is within Quezon City
+      if (qcArea) {
+        const point = turf.point([lng, lat]);
+        if (!turf.booleanPointInPolygon(point, qcArea)) {
+          alert('Please select a location within Quezon City.');
+          return;
+        }
+      }
+
+      document.getElementById('latitude').value = lat.toFixed(6);
+      document.getElementById('longitude').value = lng.toFixed(6);
+
+      // Show temporary marker at clicked location
+      const tempMarker = L.marker([lat, lng]).addTo(map);
+      setTimeout(() => map.removeLayer(tempMarker), 2000);
+    });
+
+    // Form submission - enhanced with category validation
+    document.getElementById('addPlaceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const placeName = document.getElementById('placeName').value;
+      const streetAddress = document.getElementById('streetAddress').value;
+      const category = document.getElementById('categorySelect').value;
+      const description = document.getElementById('description').value;
+      const lat = parseFloat(document.getElementById('latitude').value);
+      const lng = parseFloat(document.getElementById('longitude').value);
+
+      // Validate category selection
+      if (!category) {
+        alert('Please select a category for this location.');
+        return;
+      }
+      
+      // Validate coordinates are within QC
+      if (qcArea) {
+        const point = turf.point([lng, lat]);
+        if (!turf.booleanPointInPolygon(point, qcArea)) {
+          alert('Location must be within Quezon City boundaries.');
+          return;
+        }
+      }
+      
+      if (lat && lng && placeName && category) {
+        // Create new location object
+        const newLocation = {
+          id: Date.now(),
+          name: placeName,
+          street: streetAddress,
+          description: description,
+          latitude: lat,
+          longitude: lng,
+          category: category,
+          photo: fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : null
+        };
+
+        // Add to locations array
+        locations.push(newLocation);
+
+        // Add marker to map with category-specific icon
+        const icon = iconForCategory(category);
+        const newMarker = L.marker([lat, lng], { icon }).addTo(map);
+        newMarker.bindPopup(`<b>${placeName}</b><br>${labelForCategory(category)}<br>${description || ''}`);
+        
+        newMarker.on('click', () => {
+          showPlaceDetails(newLocation);
+          // Create route from user location to new place
+          if (userLatLng) {
+            createRoute(userLatLng, L.latLng(lat, lng));
+          }
+        });
+
+        locationMarkers.push({ marker: newMarker, place: newLocation });
+        
+        map.setView([lat, lng], 15);
+        
+        alert(`Location "${placeName}" added successfully as ${labelForCategory(category)}!`);
+        document.getElementById('addPlaceForm').reset();
+        fileLabel.textContent = 'NO FILE CHOSEN';
+      } else {
+        alert('Please fill in all required fields including category and select a location on the map.');
+      }
+    });
+
+    // Search functionality
+    const searchPlaceInput = document.getElementById('searchPlace');
+    const searchStreetInput = document.getElementById('searchStreet');
+    const searchButtons = document.querySelectorAll('.btn-search');
+
+    searchButtons[0].addEventListener('click', () => {
+      searchByField(searchPlaceInput.value, 'name');
+    });
+
+    searchButtons[1].addEventListener('click', () => {
+      searchByField(searchStreetInput.value, 'street');
+    });
+
+    searchPlaceInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchByField(searchPlaceInput.value, 'name');
+      }
+    });
+
+    searchStreetInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchByField(searchStreetInput.value, 'street');
+      }
+    });
+
+    function searchByField(query, field) {
+      if (!query.trim()) {
+        alert('Please enter a search term.');
+        return;
+      }
+
+      const results = locations.filter(loc => {
+        if (field === 'name') {
+          return loc.name && loc.name.toLowerCase().includes(query.toLowerCase());
+        } else if (field === 'street') {
+          return loc.street && loc.street.toLowerCase().includes(query.toLowerCase());
+        }
+        return false;
+      });
+
+      if (results.length === 0) {
+        alert(`No locations found matching "${query}".`);
+        return;
+      }
+
+      // Focus on first result
+      const firstResult = results[0];
+      map.setView([firstResult.latitude, firstResult.longitude], 16);
+      
+      // Find and open the marker popup
+      locationMarkers.forEach(obj => {
+        if (obj.place.id === firstResult.id) {
+          obj.marker.openPopup();
+          showPlaceDetails(firstResult);
+          // Create route to searched location
+          if (userLatLng) {
+            createRoute(userLatLng, L.latLng(firstResult.latitude, firstResult.longitude));
+          }
+        }
+      });
+
+      if (results.length > 1) {
+        alert(`Found ${results.length} locations. Showing: "${firstResult.name}"`);
+      }
+    }
+
+    // Category filter
+    document.getElementById('categoryFilter').addEventListener('change', (e) => {
+      const selectedCategory = e.target.value;
+      
+      if (selectedCategory === 'all') {
+        addMarkers(locations);
+      } else {
+        const filtered = locations.filter(loc => loc.category === selectedCategory);
+        addMarkers(filtered);
+      }
+    });
+
+    // Reset map
+    document.querySelector('.btn-reset').addEventListener('click', () => {
+      // Clear search inputs
+      searchPlaceInput.value = '';
+      searchStreetInput.value = '';
+      
+      // Reset category filter
+      document.getElementById('categoryFilter').value = 'all';
+      
+      // Reset markers to show all
+      addMarkers(locations);
+      
+      // Clear route
+      if (routingControl) {
+        map.removeControl(routingControl);
+        routingControl = null;
+      }
+      
+      // Reset map view to QC bounds or default
+      if (qcBoundary) {
+        map.fitBounds(qcBoundary.getBounds());
+      } else {
+        map.setView([14.6760, 121.0437], 13);
+      }
+
+      // Clear place details
+      const infoContent = document.querySelector('.info-content');
+      infoContent.innerHTML = '<p class="info-placeholder">Select a location on the map to view details</p>';
+    });
+  </script>
+</body>
+</html>
